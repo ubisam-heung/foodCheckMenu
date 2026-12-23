@@ -39,6 +39,15 @@ jobs:
           echo "IMG_DOMAIN_FILTER = '${{ secrets.IMG_DOMAIN_FILTER }}'" >> config_secret.py
           echo "MENU2_PAGE_URL = '${{ secrets.MENU2_PAGE_URL }}'" >> config_secret.py
 
+      - name: Network check
+        run: |
+          echo "--- MENU_PAGE_URL ---"
+          curl -sS -o /dev/null -w "%{http_code} %{time_total}s\n" --max-time 20 "${{ secrets.MENU_PAGE_URL }}" || echo "curl 실패"
+          echo "--- MENU2_PAGE_URL ---"
+          curl -sS -o /dev/null -w "%{http_code} %{time_total}s\n" --max-time 20 "${{ secrets.MENU2_PAGE_URL }}" || echo "curl 실패"
+          echo "--- google (대조군) ---"
+          curl -sS -o /dev/null -w "%{http_code} %{time_total}s\n" --max-time 20 https://www.google.com || echo "curl 실패"
+
       - name: Fetch menu image
         run: python -u fetch_menu_image.py
 
