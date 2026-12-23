@@ -119,9 +119,10 @@ def main(pending):
 
 if __name__ == "__main__":
     pending = RESTAURANTS
-    for i in range(3):  # 1분 간격 3회
+    RETRIES = 5
+    for i in range(RETRIES):  # 5분 간격 5회
         pending = main(pending)
         if not pending:
             break
-        if i < 2:
-            time.sleep(60)  # 1분 대기
+        if i < RETRIES - 1:
+            time.sleep(300)  # 5분 대기
